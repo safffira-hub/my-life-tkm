@@ -1,2 +1,35 @@
 /* Shared dark theme for the journal and knowledge modules. */
 :root{color-scheme:dark;--bg:#111c2f;--card:#18243b;--ink:#eeedf4;--muted:#a0a5b7;--line:#29364e;--accent:#f0b5a8;--soft:#30334a}body{background:radial-gradient(ellipse at 70% 0%,#1b2b45,transparent 45%),var(--bg);background-attachment:fixed;color:var(--ink)}.card,details.block{background:var(--card);border:1px solid #ffffff04;border-radius:28px;box-shadow:none}.brand,.muted,small{color:var(--muted)}label{color:#c1c5d3}input:not([type=checkbox]),textarea,select{background:#121e33;border:1px solid var(--line);color:var(--ink);border-radius:15px}button{background:var(--accent);color:#242133;border-radius:15px;font-weight:550}button.soft,button.secondary{color:var(--accent);background:var(--soft)}button.ghost{color:#c0c3d2;background:transparent;border-color:#34415a}button.danger{color:#ffb1ba;background:#3c293e}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.week button{color:#b4b8c9;background:transparent}.week button.selected,.calendar button.selected{color:#202034;background:var(--accent)}.calendar button{background:#202d46;color:#d9dce6}.block>summary:after{color:#9299af}.hint{background:#242d44;color:#d0bac4}.pill{background:#343246;color:var(--accent)}.time{color:var(--accent)}.event,td,th{border-color:var(--line)}.editor{border-color:#665366}.error{color:#ffabb7!important}.bottom{left:50%;right:auto;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(780px,calc(100% - 24px));padding:6px;background:#1d2940f0;border:1px solid #5b627566;border-radius:38px;box-shadow:0 12px 36px #05091666;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}.bottom button{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;min-height:70px;padding:9px 2px;color:#c1c5d3;border-radius:32px;font-size:12px}.bottom button[aria-current=page]{background:#354057;color:var(--accent)}.bottom button:before{display:block;font-size:23px;line-height:1}.bottom button[data-go=today]:before{content:'◷'}.bottom button[data-go=calendar]:before{content:'▦'}.bottom button[data-go=review]:before{content:'▥'}.bottom button[data-go=profile]:before{content:'◎'}main{padding-bottom:150px}a{color:var(--accent)}@media(max-width:520px){.card,details.block{border-radius:26px}.bottom{width:calc(100% - 22px)}.bottom button{font-size:11px}}
+/* Decorative surface only: phase calculations and lunar-day labels remain in moon-widget.js. */
+main>.top{padding-right:100px;min-height:98px;align-content:center;row-gap:10px}
+#moon-widget{width:86px;height:86px;min-height:86px;top:0;right:0;isolation:isolate;border:0!important;background:transparent!important;box-shadow:none;filter:drop-shadow(0 5px 9px #060e2270) drop-shadow(0 0 8px #dce5ff14);transition:filter .2s ease}
+#moon-widget:hover{filter:drop-shadow(0 5px 10px #060e2270) drop-shadow(0 0 11px #dce5ff30)}
+#moon-widget canvas{inset:0;width:100%;height:100%;border-radius:50%;filter:saturate(.25) brightness(1.03)}
+#moon-widget::before,#moon-widget::after{content:'';position:absolute;inset:1.2%;border-radius:50%;pointer-events:none}
+#moon-widget::before{z-index:1;background:radial-gradient(ellipse at 32% 28%,#6570842b 0 7%,transparent 14%),radial-gradient(ellipse at 66% 39%,#69738225 0 9%,transparent 18%),radial-gradient(ellipse at 40% 72%,#5f6b7b28 0 6%,transparent 16%),radial-gradient(circle at 72% 68%,#5c687b26 0 3%,#ffffff0d 5%,transparent 9%),radial-gradient(circle at 24% 54%,#5c687b22 0 2%,#ffffff10 4%,transparent 7%);mix-blend-mode:multiply}
+#moon-widget::after{z-index:1;background:radial-gradient(ellipse at 29% 20%,#f0f3ff26,transparent 48%),radial-gradient(circle at 43% 40%,transparent 40%,#09132730 77%,#050e2452 100%);box-shadow:inset 2px 3px 6px #ffffff12,inset -3px -4px 9px #07112640}
+#moon-widget span{z-index:2;background:transparent;padding:0 3px;margin:0;color:#f5eef2;font-weight:600;line-height:1.4;text-shadow:0 1px 3px #10192fe6,0 0 5px #10192fcc}
+#moon-widget span:first-of-type{font-size:12px}
+#moon-widget span:last-of-type{font-size:10px;letter-spacing:.015em;margin-top:3px}
+#moon-widget[aria-label*=","] span:first-of-type{font-size:0;line-height:26px}
+#moon-widget[aria-label*=","] span:first-of-type::after{content:var(--moon-sign,'');font-family:'Georgia','Times New Roman',serif;font-size:25px;line-height:26px;font-weight:400;color:#ffd2c2;-webkit-text-stroke:.3px #6a4e56;text-shadow:0 1px 3px #142039,0 0 6px #14203980}
+#moon-widget[aria-label^="Овен,"]{--moon-sign:'\2648\fe0e'}
+#moon-widget[aria-label^="Телец,"]{--moon-sign:'\2649\fe0e'}
+#moon-widget[aria-label^="Близнецы,"]{--moon-sign:'\264a\fe0e'}
+#moon-widget[aria-label^="Рак,"]{--moon-sign:'\264b\fe0e'}
+#moon-widget[aria-label^="Лев,"]{--moon-sign:'\264c\fe0e'}
+#moon-widget[aria-label^="Дева,"]{--moon-sign:'\264d\fe0e'}
+#moon-widget[aria-label^="Весы,"]{--moon-sign:'\264e\fe0e'}
+#moon-widget[aria-label^="Скорпион,"]{--moon-sign:'\264f\fe0e'}
+#moon-widget[aria-label^="Стрелец,"]{--moon-sign:'\2650\fe0e'}
+#moon-widget[aria-label^="Козерог,"]{--moon-sign:'\2651\fe0e'}
+#moon-widget[aria-label^="Водолей,"]{--moon-sign:'\2652\fe0e'}
+#moon-widget[aria-label^="Рыбы,"]{--moon-sign:'\2653\fe0e'}
+body>dialog.moon-dialog{background:linear-gradient(145deg,#202e47,#172238 70%);border:1px solid #aeb8d51f;border-radius:28px;box-shadow:0 24px 80px #040a1870;color:var(--ink);padding:24px}
+body>dialog.moon-dialog h2{color:#f4edf1;letter-spacing:-.025em}
+body>dialog.moon-dialog h3{color:var(--accent);margin-top:22px}
+body>dialog.moon-dialog button{border-radius:16px}
+body>dialog.moon-dialog [data-close]{float:right;background:#ffffff08;color:#c8ccda;border:1px solid #ffffff12}
+body>dialog.moon-dialog .moon-content{clear:both}
+body>dialog.moon-dialog::backdrop{background:#070e20b8;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+@media(prefers-reduced-motion:reduce){#moon-widget{transition:none}}
